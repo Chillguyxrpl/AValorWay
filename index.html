@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Valor Way | Affordable Multifamily Housing & Voluntary Support</title>
+  <meta name="description" content="A Valor Way is creating safe, quality, affordable multifamily housing with voluntary supportive services in Ramsey County, Minnesota. Currently in predevelopment.">
+  
+  <!-- Favicon / Logo -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0E2942',        // Deep Trust Navy from logo
+              'navy-light': '#1A3F63',
+              'navy-dark': '#081B2C',
+              crimson: '#9B2C2C',     // Warm Flag Red Accent
+              'crimson-light': '#C53030',
+              pine: '#2D5A43',        // Grounded Pine Olive from logo
+              'pine-light': '#3E7B5C',
+              cream: '#FAF8F5',       // Warm Linen Background
+              'cream-dark': '#EFECE6',
+              sand: '#DFD8CC',
+              charcoal: '#22252A',    // High-contrast readable text
+              slate: '#55606E'
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Subtle custom enhancements */
+    .hero-mesh {
+      background-color: #FAF8F5;
+      background-image: 
+        radial-gradient(at 15% 15%, rgba(45, 90, 67, 0.08) 0px, transparent 55%),
+        radial-gradient(at 85% 20%, rgba(14, 41, 66, 0.08) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(155, 44, 44, 0.04) 0px, transparent 60%);
+    }
+    .status-badge-glow {
+      box-shadow: 0 0 0 1px rgba(45, 90, 67, 0.2), 0 2px 8px rgba(45, 90, 67, 0.08);
+    }
+    ::selection {
+      background-color: #2D5A43;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-pine selection:text-white flex flex-col min-h-screen">
+
+  <!-- TOP ANNOUNCEMENT BANNER -->
+  <aside aria-label="Project Status Notice" class="bg-brand-navy-dark text-slate-100 py-2.5 px-4 text-xs sm:text-sm font-medium border-b border-brand-navy-light/40 relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 bg-brand-pine/80 text-emerald-200 px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Predevelopment Phase
+        </span>
+        <span class="text-slate-300 hidden md:inline">•</span>
+        <span class="text-slate-200">
+          Ramsey County, Minnesota &mdash; Housing applications are not yet open.
+        </span>
+      </div>
+      <a href="#updates" class="text-emerald-300 hover:text-emerald-200 underline underline-offset-4 flex-shrink-0 text-xs hidden sm:inline-flex items-center gap-1">
+        Learn more <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-brand-cream/90 backdrop-blur-md border-b border-brand-sand/70 transition-all duration-300" id="main-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Branding -->
+        <a href="#home" class="flex items-center gap-3.5 group focus:outline-none focus:ring-2 focus:ring-brand-pine rounded-lg p-1">
+          <img src="assets/logo.jpg" alt="A Valor Way Logo" class="h-14 w-auto object-contain rounded-md shadow-sm border border-brand-sand/60 group-hover:scale-[1.02] transition-transform">
+          <div class="flex flex-col">
+            <span class="font-serif font-bold text-xl sm:text-2xl text-brand-navy tracking-tight leading-none group-hover:text-brand-pine transition-colors">
+              A Valor Way
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-slate mt-1">
+              Ramsey County, MN
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-brand-charcoal/90">
+          <a href="#home" class="hover:text-brand-pine transition-colors py-1">Home</a>
+          <a href="#mission" class="hover:text-brand-pine transition-colors py-1">Mission & Vision</a>
+          <a href="#why-housing-matters" class="hover:text-brand-pine transition-colors py-1 text-brand-navy font-semibold">Why Housing Matters</a>
+          <a href="#housing-support" class="hover:text-brand-pine transition-colors py-1">Housing & Support</a>
+          <a href="#updates" class="hover:text-brand-pine transition-colors py-1">Updates</a>
+          <a href="#partnerships" class="hover:text-brand-pine transition-colors py-1">Partnerships</a>
+          <a href="#about" class="hover:text-brand-pine transition-colors py-1">About Us</a>
+        </nav>
+
+        <!-- Right Action Button -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow-sm hover:shadow hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand-pine focus:ring-offset-2">
+            Contact Us
+          </a>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" class="lg:hidden p-2 rounded-lg text-brand-charcoal hover:bg-brand-cream-dark focus:outline-none focus:ring-2 focus:ring-brand-pine">
+          <i data-lucide="menu" id="hamburger-icon" class="w-6 h-6"></i>
+          <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-b border-brand-sand bg-white/98 px-6 pt-4 pb-6 space-y-3 shadow-lg">
+      <a href="#home" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">Home</a>
+      <a href="#mission" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">Our Mission & Vision</a>
+      <a href="#why-housing-matters" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">Why Housing Matters</a>
+      <a href="#housing-support" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">Housing & Support</a>
+      <a href="#updates" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">Project Updates</a>
+      <a href="#partnerships" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">Community & Partnerships</a>
+      <a href="#about" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">About Us</a>
+      <div class="pt-4 border-t border-brand-cream-dark flex flex-col gap-2.5">
+        <a href="#contact" class="w-full text-center py-3 rounded-lg text-sm font-semibold text-white bg-brand-pine hover:bg-brand-pine-light mobile-nav-link">
+          Contact Us
+        </a>
+        <button onclick="openUpdatesModal()" class="w-full text-center py-2.5 rounded-lg text-sm font-semibold text-brand-navy bg-brand-cream-dark hover:bg-brand-sand">
+          Get Project Updates
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero-mesh relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Left Column: Copy & Actions -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            
+            <!-- Predevelopment Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white status-badge-glow text-brand-pine text-xs sm:text-sm font-semibold">
+              <i data-lucide="compass" class="w-4 h-4 text-brand-pine"></i>
+              <span>Ramsey County, Minnesota &bull; Predevelopment Stage</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-brand-navy font-bold tracking-tight leading-[1.15]">
+              A place to call home. <br class="hidden sm:inline" />
+              <span class="text-brand-pine italic font-normal">A foundation</span> for a brighter future.
+            </h1>
+
+            <!-- Lead Paragraph -->
+            <p class="text-lg sm:text-xl text-brand-slate leading-relaxed max-w-2xl">
+              <strong>A Valor Way</strong> is working to create safe, quality, affordable multifamily housing in Ramsey County, Minnesota, for individuals and families facing housing barriers.
+            </p>
+
+            <p class="text-base text-brand-charcoal/80 leading-relaxed max-w-2xl">
+              Alongside housing, we plan to offer voluntary supportive services that promote stability and independence while respecting each resident’s choices and personal goals.
+            </p>
+
+            <!-- CTA Action Buttons -->
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button onclick="openUpdatesModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 text-base focus:outline-none focus:ring-2 focus:ring-brand-pine focus:ring-offset-2">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                Get Project Updates
+              </button>
+
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-brand-navy bg-white border border-brand-sand hover:bg-brand-cream-dark transition-all shadow-sm hover:shadow text-base focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2">
+                <i data-lucide="mail" class="w-4 h-4 text-brand-slate"></i>
+                Contact Us
+              </a>
+            </div>
+
+            <!-- Notice Callout -->
+            <div class="mt-6 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-amber-900 text-sm flex items-start gap-3">
+              <i data-lucide="info" class="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5"></i>
+              <div class="space-y-1">
+                <p class="font-semibold text-amber-950">Project Status Notice</p>
+                <p class="text-amber-800 leading-snug">
+                  A Valor Way is currently in the predevelopment stage. <strong>Housing applications are not yet open</strong>, and joining the updates list does not reserve a home.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Visual Brand Emblem Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-md">
+              
+              <!-- Subtle decorative backdrop halo -->
+              <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-brand-pine/10 to-brand-crimson/10 blur-xl opacity-70"></div>
+              
+              <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-brand-sand/80 text-center space-y-6">
+                
+                <div class="p-3 bg-brand-cream rounded-2xl border border-brand-sand/50 inline-block shadow-inner">
+                  <img src="assets/logo.jpg" alt="A Valor Way Emblem" class="w-64 h-auto mx-auto object-contain drop-shadow-sm">
+                </div>
+
+                <div class="space-y-2 border-t border-brand-cream-dark pt-5 text-left">
+                  <div class="flex items-center gap-2.5 text-xs font-semibold text-brand-pine uppercase tracking-wider">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    Core Commitment
+                  </div>
+                  <h3 class="font-serif font-bold text-xl text-brand-navy">
+                    Dignified Housing & Voluntary Support
+                  </h3>
+                  <p class="text-xs text-brand-slate leading-relaxed">
+                    Centering dignity, autonomous choice, and neighborhood stability for people overcoming barriers to housing in Minnesota.
+                  </p>
+                </div>
+
+                <!-- Snapshot Highlights -->
+                <div class="grid grid-cols-2 gap-3 pt-1 text-left text-xs">
+                  <div class="bg-brand-cream/80 p-3 rounded-xl border border-brand-sand/50">
+                    <span class="block text-brand-slate">Target Area</span>
+                    <strong class="font-semibold text-brand-navy">Ramsey County, MN</strong>
+                  </div>
+                  <div class="bg-brand-cream/80 p-3 rounded-xl border border-brand-sand/50">
+                    <span class="block text-brand-slate">Service Model</span>
+                    <strong class="font-semibold text-brand-navy">100% Voluntary</strong>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. MISSION & VISION SECTION -->
+    <section id="mission" class="py-20 bg-white border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+            Our Purpose & Compass
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+            Our Mission & Vision
+          </h2>
+          <p class="text-base sm:text-lg text-brand-slate">
+            Building a foundation where housing stability, personal agency, and supportive community work hand-in-hand.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          
+          <!-- Mission Card -->
+          <div class="bg-brand-cream rounded-2xl p-8 sm:p-10 border border-brand-sand flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-2 h-full bg-brand-pine"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-pine/10 flex items-center justify-center text-brand-pine mb-4">
+                <i data-lucide="target" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-brand-navy">
+                Our Mission
+              </h3>
+              <p class="text-brand-charcoal/90 text-lg leading-relaxed">
+                To provide safe, quality, affordable housing for people facing housing barriers, with voluntary supportive services that promote stability and independence.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-brand-sand/60 flex items-center gap-2 text-xs font-semibold text-brand-pine uppercase tracking-wider">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              Safety &bull; Quality &bull; Affordability
+            </div>
+          </div>
+
+          <!-- Vision Card -->
+          <div class="bg-brand-cream rounded-2xl p-8 sm:p-10 border border-brand-sand flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden group">
+            <div class="absolute top-0 left-0 w-2 h-full bg-brand-navy"></div>
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-navy/10 flex items-center justify-center text-brand-navy mb-4">
+                <i data-lucide="eye" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-brand-navy">
+                Our Vision
+              </h3>
+              <p class="text-brand-charcoal/90 text-lg leading-relaxed">
+                To build a community where housing barriers do not prevent individuals and families from finding a place to call home, achieving independence, and creating a brighter future.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-brand-sand/60 flex items-center gap-2 text-xs font-semibold text-brand-navy uppercase tracking-wider">
+              <i data-lucide="sunrise" class="w-4 h-4"></i>
+              Independence &bull; Dignity &bull; Community
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2.5 WHY HOUSING MATTERS (DATA & THE PURPOSE) -->
+    <section id="why-housing-matters" class="py-20 bg-brand-cream/60 border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+            Community Realities &amp; The Need
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+            Why Housing Matters
+          </h2>
+          <p class="text-base sm:text-lg text-brand-slate leading-relaxed">
+            As someone born and raised in Ramsey County, Minnesota, I believe everyone deserves access to safe, affordable, and well-maintained housing. My commitment comes from both frontline nursing experience and understanding the personal barriers people face when working to establish stability.
+          </p>
+        </div>
+
+        <!-- 4 Visual Data Stat Cards -->
+        <div>
+          <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-navy">The Local &amp; State Data</h3>
+              <p class="text-xs text-brand-slate">Evidence confirming challenges that impact thousands of individuals and families across Minnesota.</p>
+            </div>
+            <span class="text-xs font-semibold text-brand-pine bg-white px-3 py-1 rounded-lg border border-brand-sand">
+              Ramsey County &amp; Statewide Metrics
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Stat 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-brand-sand shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-slate">Shortage</span>
+                  <div class="p-2 rounded-lg bg-brand-pine/10 text-brand-pine">
+                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="font-serif font-bold text-4xl sm:text-5xl text-brand-navy tracking-tight group-hover:text-brand-pine transition-colors">
+                  15,000<span class="text-brand-pine">+</span>
+                </div>
+                <h4 class="font-bold text-brand-charcoal text-sm">Affordable Units Needed</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Identified need for households earning 30% or less of the Area Median Income (AMI) in Ramsey County.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-brand-cream-dark text-[11px] font-medium text-brand-slate/80">
+                Ramsey County Housing Assessment
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-brand-sand shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-slate">Cost Burden</span>
+                  <div class="p-2 rounded-lg bg-brand-crimson/10 text-brand-crimson">
+                    <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="font-serif font-bold text-4xl sm:text-5xl text-brand-navy tracking-tight group-hover:text-brand-crimson transition-colors">
+                  31<span class="text-brand-crimson">%</span>
+                </div>
+                <h4 class="font-bold text-brand-charcoal text-sm">Cost-Burdened Households</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Approximately 31% of Ramsey County households spend more than 30% of their total income on housing costs.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-brand-cream-dark text-[11px] font-medium text-brand-slate/80">
+                2025 County Housing Report
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-brand-sand shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-slate">Statewide</span>
+                  <div class="p-2 rounded-lg bg-brand-navy/10 text-brand-navy">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="font-serif font-bold text-4xl sm:text-5xl text-brand-navy tracking-tight group-hover:text-brand-navy-light transition-colors">
+                  8,392
+                </div>
+                <h4 class="font-bold text-brand-charcoal text-sm">People Experiencing Homelessness</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Individuals and families experiencing homelessness across Minnesota on a single night.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-brand-cream-dark text-[11px] font-medium text-brand-slate/80">
+                Minnesota 2025 PIT Count
+              </div>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-brand-sand shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-slate">Reentry Barrier</span>
+                  <div class="p-2 rounded-lg bg-amber-500/10 text-amber-700">
+                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                  </div>
+                </div>
+                <div class="font-serif font-bold text-4xl sm:text-5xl text-brand-navy tracking-tight group-hover:text-amber-700 transition-colors">
+                  37<span class="text-amber-700">%</span>
+                </div>
+                <h4 class="font-bold text-brand-charcoal text-sm">Blocked by Past Records</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Of people unsheltered for at least half the month, 37% reported difficulty obtaining housing due to a criminal background.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-brand-cream-dark text-[11px] font-medium text-brand-slate/80">
+                Wilder 2023 Homeless Study
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Founder Narrative & Purpose Behind A Valor Way -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-brand-sand shadow-sm space-y-8">
+          
+          <div class="flex items-center gap-3 text-brand-pine">
+            <i data-lucide="quote" class="w-6 h-6 flex-shrink-0"></i>
+            <span class="text-xs font-bold uppercase tracking-wider">The Purpose Behind A Valor Way</span>
+          </div>
+
+          <!-- Highlight Core Philosophy -->
+          <div class="p-6 rounded-2xl bg-brand-cream border-l-4 border-brand-pine">
+            <h3 class="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-brand-navy leading-snug">
+              &ldquo;I believe a person’s past should not define their future, and access to a safe, quality home should be the foundation for building a better one.&rdquo;
+            </h3>
+            <p class="text-xs font-semibold text-brand-slate mt-2">
+              — Imani Dyrdahl, RN, PHN &bull; Founder &amp; Owner
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 pt-2">
+            
+            <!-- Left: Nursing & Family Experience -->
+            <div class="space-y-4 text-brand-slate leading-relaxed text-sm sm:text-base">
+              <h4 class="font-serif text-lg font-bold text-brand-navy flex items-center gap-2">
+                <i data-lucide="stethoscope" class="w-4 h-4 text-brand-pine"></i>
+                Clinical Insight &amp; Family Realities
+              </h4>
+              <p>
+                Throughout my nursing career, I have seen firsthand how housing insecurity compromises physical health, mental well-being, family stability, and a person’s ability to move forward.
+              </p>
+              <p>
+                I have also witnessed these challenges within my own family. My brother worked hard to rebuild his life and earned a master’s degree in business, yet continued to encounter housing barriers because of criminal charges from more than a decade earlier.
+              </p>
+              <p>
+                His experience showed me that even when people make meaningful progress, their past can continue to limit their housing opportunities. The data confirms that these challenges extend far beyond one family—representing thousands who need a fair chance.
+              </p>
+            </div>
+
+            <!-- Right: The Strategic Vision -->
+            <div class="space-y-4 text-brand-slate leading-relaxed text-sm sm:text-base">
+              <h4 class="font-serif text-lg font-bold text-brand-navy flex items-center gap-2">
+                <i data-lucide="home" class="w-4 h-4 text-brand-pine"></i>
+                Our Response: A Valor Way Recovery Homes
+              </h4>
+              <p>
+                This is why I founded <strong>A Valor Way Recovery Homes, LLC</strong>. My vision is to help address the shortage of quality affordable housing by acquiring and rehabilitating residential properties in Ramsey County.
+              </p>
+              <p>
+                I want to create homes that residents can feel proud to live in, regardless of their income or the challenges they have experienced. Through this initiative, we provide independent rental housing with fair, consistent practices and opportunities to connect with voluntary supportive services.
+              </p>
+              <p class="font-medium text-brand-navy">
+                My goal is not simply to own rental properties. It is to make a meaningful investment in the community that raised me, preserve affordable housing, and help create opportunities for long-term stability.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Bottom Action Prompt -->
+          <div class="pt-6 border-t border-brand-sand/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="text-xs text-brand-slate">
+              Learn more about our housing model, unit specifications, and voluntary service approach.
+            </span>
+            <a href="#housing-support" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-pine hover:text-brand-pine-light transition-colors uppercase tracking-wider">
+              Explore Our Housing Model <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. HOUSING & VOLUNTARY SUPPORT -->
+    <section id="housing-support" class="py-20 bg-brand-cream border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+            Our Approach
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+            Housing & Voluntary Support
+          </h2>
+          <p class="text-xl text-brand-slate font-serif italic">
+            Building opportunities for stability and independence
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left Story & Pillars -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white p-8 rounded-2xl border border-brand-sand shadow-sm space-y-4">
+              <h3 class="font-serif text-2xl font-bold text-brand-navy">
+                Welcoming Homes for Those Overcoming Barriers
+              </h3>
+              <p class="text-brand-slate leading-relaxed">
+                A Valor Way’s proposed multifamily housing project will focus on creating welcoming homes for people who face barriers to finding housing.
+              </p>
+              <p class="text-brand-slate leading-relaxed">
+                Our approach brings together affordable housing and the opportunity to access voluntary support based on individual needs and goals.
+              </p>
+            </div>
+
+            <!-- Support that Respects Choice (Card Highlight) -->
+            <div class="bg-gradient-to-br from-brand-pine/10 via-white to-white p-8 rounded-2xl border-2 border-brand-pine/30 shadow-sm space-y-4">
+              <div class="flex items-center gap-3 text-brand-pine">
+                <i data-lucide="heart-handshake" class="w-7 h-7 flex-shrink-0"></i>
+                <h4 class="font-serif text-2xl font-bold text-brand-navy">
+                  Support That Respects Choice
+                </h4>
+              </div>
+              <p class="text-brand-charcoal text-base leading-relaxed">
+                Supportive services will be <strong>voluntary</strong>. Residents may choose whether to participate, and participation will not be a condition of housing.
+              </p>
+              <p class="text-sm text-brand-slate">
+                Details about available services will be shared as the project develops, crafted with respect for tenant autonomy and dignity.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Future Housing Information & Disclaimer -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white p-8 rounded-2xl border border-brand-sand shadow-sm space-y-6">
+              <div class="flex items-center gap-2 text-brand-navy">
+                <i data-lucide="sparkles" class="w-5 h-5 text-brand-pine"></i>
+                <h3 class="font-serif text-xl font-bold">Future Housing Information</h3>
+              </div>
+              <p class="text-sm text-brand-slate leading-relaxed">
+                Information about homes, rental rates, eligibility, accessibility features, and the application process will be posted once confirmed.
+              </p>
+
+              <!-- Future Details List -->
+              <ul class="space-y-3 text-sm text-brand-charcoal">
+                <li class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-brand-cream flex items-center justify-center text-brand-pine flex-shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>Unit layouts, sizes, and home amenities</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-brand-cream flex items-center justify-center text-brand-pine flex-shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>Affordability guidelines and rental rates</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-brand-cream flex items-center justify-center text-brand-pine flex-shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>Universal accessibility and ADA features</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-brand-cream flex items-center justify-center text-brand-pine flex-shrink-0">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <span>Fair Housing application schedules</span>
+                </li>
+              </ul>
+
+              <!-- Get Housing Updates Button -->
+              <button onclick="openUpdatesModal('Housing Updates')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-white bg-brand-navy hover:bg-brand-navy-light transition-colors text-sm shadow">
+                <i data-lucide="mail-plus" class="w-4 h-4"></i>
+                Get Housing Updates
+              </button>
+
+              <!-- Critical Disclaimer -->
+              <div class="p-4 rounded-xl bg-brand-cream-dark/60 border border-brand-sand text-xs text-brand-slate space-y-1">
+                <div class="font-semibold text-brand-charcoal flex items-center gap-1.5">
+                  <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-brand-crimson"></i>
+                  Important Notice
+                </div>
+                <p>
+                  Joining the project updates list does not reserve a home or place you on a housing waiting list.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. PROJECT UPDATES & ROADMAP -->
+    <section id="updates" class="py-20 bg-white border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+            Transparency & Progress
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+            Project Updates
+          </h2>
+          <p class="text-xl text-brand-slate font-serif italic">
+            Follow our progress as plans take shape
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-12">
+          
+          <div class="bg-brand-cream p-8 sm:p-10 rounded-3xl border border-brand-sand space-y-6">
+            <p class="text-lg text-brand-charcoal leading-relaxed">
+              <strong>A Valor Way</strong> is in the predevelopment phase of creating affordable multifamily housing in Ramsey County, Minnesota.
+            </p>
+            <p class="text-base text-brand-slate leading-relaxed">
+              We are actively exploring property opportunities, funding, and partnerships to move the project forward. We’ll share confirmed milestones and opportunities for community input as plans develop.
+            </p>
+
+            <!-- Status Metrics Dashboard -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="bg-white p-5 rounded-2xl border border-brand-sand text-center space-y-1">
+                <span class="text-xs font-semibold text-brand-slate uppercase tracking-wider">Current Stage</span>
+                <p class="text-lg font-bold text-brand-pine flex items-center justify-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-brand-pine animate-ping"></span>
+                  Predevelopment
+                </p>
+              </div>
+
+              <div class="bg-white p-5 rounded-2xl border border-brand-sand text-center space-y-1">
+                <span class="text-xs font-semibold text-brand-slate uppercase tracking-wider">Project Area</span>
+                <p class="text-lg font-bold text-brand-navy">
+                  Ramsey County, MN
+                </p>
+              </div>
+
+              <div class="bg-white p-5 rounded-2xl border border-brand-sand text-center space-y-1">
+                <span class="text-xs font-semibold text-brand-slate uppercase tracking-wider">Opening Date</span>
+                <p class="text-lg font-bold text-brand-slate">
+                  To be announced
+                </p>
+              </div>
+            </div>
+
+            <!-- Milestone Tracker Visualizer -->
+            <div class="pt-6 border-t border-brand-sand/70">
+              <h4 class="text-sm font-semibold uppercase tracking-wider text-brand-slate mb-6">
+                Development Milestones
+              </h4>
+              <div class="relative pl-6 sm:pl-8 space-y-6 border-l-2 border-brand-sand">
+                
+                <!-- Step 1 (Active) -->
+                <div class="relative">
+                  <div class="absolute -left-[31px] sm:-left-[39px] top-1 w-5 h-5 rounded-full bg-brand-pine border-4 border-white shadow"></div>
+                  <span class="text-xs font-bold text-brand-pine uppercase tracking-wider">Active Stage</span>
+                  <h5 class="font-bold text-brand-navy text-base">Site Exploration & Predevelopment Feasibility</h5>
+                  <p class="text-xs text-brand-slate mt-1">Reviewing property opportunities, zoning standards, and initial community alignment in Ramsey County.</p>
+                </div>
+
+                <!-- Step 2 (Active/Upcoming) -->
+                <div class="relative">
+                  <div class="absolute -left-[31px] sm:-left-[39px] top-1 w-5 h-5 rounded-full bg-brand-navy-light border-4 border-white shadow"></div>
+                  <span class="text-xs font-semibold text-brand-slate uppercase tracking-wider">Next Step</span>
+                  <h5 class="font-bold text-brand-navy text-base">Partnerships & Capital Structuring</h5>
+                  <p class="text-xs text-brand-slate mt-1">Engaging supportive service organizations, community stakeholders, and mission-aligned funding partners.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative">
+                  <div class="absolute -left-[31px] sm:-left-[39px] top-1 w-5 h-5 rounded-full bg-brand-sand border-4 border-white"></div>
+                  <span class="text-xs font-semibold text-brand-slate uppercase tracking-wider">Future</span>
+                  <h5 class="font-bold text-brand-charcoal text-base">Architectural Design & Community Input Sessions</h5>
+                  <p class="text-xs text-brand-slate mt-1">Publishing confirmed architectural plans and hosting neighborhood feedback forums.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative">
+                  <div class="absolute -left-[31px] sm:-left-[39px] top-1 w-5 h-5 rounded-full bg-brand-sand border-4 border-white"></div>
+                  <span class="text-xs font-semibold text-brand-slate uppercase tracking-wider">Future</span>
+                  <h5 class="font-bold text-brand-charcoal text-base">Construction & Housing Application Opening</h5>
+                  <p class="text-xs text-brand-slate mt-1">Announcing formal application guidelines and lease-up timelines once construction begins.</p>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Disclaimer note -->
+            <p class="text-xs text-brand-slate italic pt-4">
+              Property details, the number of homes, and the development timeline will be shared when confirmed. Plans and timing may change.
+            </p>
+
+            <div class="pt-4 text-center">
+              <button onclick="openUpdatesModal('General Progress Updates')" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow hover:shadow-md text-base">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                Sign Up for Updates
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. COMMUNITY & PARTNERSHIPS -->
+    <section id="partnerships" class="py-20 bg-brand-cream border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+              Collaborative Growth
+            </span>
+            
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+              Help Bring the Vision to Life
+            </h2>
+
+            <p class="text-lg text-brand-charcoal leading-relaxed">
+              We welcome conversations with community members, housing organizations, service providers, and potential funding and development partners who share our commitment to expanding access to affordable housing.
+            </p>
+
+            <p class="text-base text-brand-slate leading-relaxed">
+              Connect with us to share community perspectives or explore opportunities to work together in creating long-term, supportive housing solutions in Ramsey County.
+            </p>
+
+            <div class="pt-2">
+              <a href="#contact" onclick="setContactReason('Partnership opportunities')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-brand-navy hover:bg-brand-navy-light transition-all shadow text-base">
+                <i data-lucide="handshake" class="w-4 h-4"></i>
+                Discuss a Partnership
+              </a>
+            </div>
+          </div>
+
+          <!-- Partner Focus Pillars -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <div class="bg-white p-6 rounded-2xl border border-brand-sand shadow-sm flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-brand-pine/10 text-brand-pine flex-shrink-0">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-brand-navy text-base">Service Providers</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Partnering with organizations offering voluntary mental wellness, life skills, employment, and recovery supports.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-brand-sand shadow-sm flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-brand-navy/10 text-brand-navy flex-shrink-0">
+                <i data-lucide="landmark" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-brand-navy text-base">Funding & Civic Partners</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Collaborating with philanthropic organizations, CDFIs, and municipal leaders committed to Ramsey County affordable housing.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-brand-sand shadow-sm flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-brand-crimson/10 text-brand-crimson flex-shrink-0">
+                <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-brand-navy text-base">Community Voices</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Inviting neighborhood perspectives and lived-experience voices to guide inclusive, respectful community development.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-white border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+            Get in Touch
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+            Connect with A Valor Way
+          </h2>
+          <p class="text-base sm:text-lg text-brand-slate">
+            Have a question about the project, future housing opportunities, or partnerships? We’d like to hear from you.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto items-start">
+          
+          <!-- Contact Info Left Column -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <div class="bg-brand-cream p-8 rounded-2xl border border-brand-sand space-y-6">
+              
+              <div>
+                <h3 class="font-serif text-xl font-bold text-brand-navy">Project Information</h3>
+                <p class="text-sm text-brand-slate mt-1">Direct communication with our predevelopment team.</p>
+              </div>
+
+              <div class="space-y-4 text-sm">
+                
+                <div class="flex items-start gap-3">
+                  <div class="p-2.5 rounded-lg bg-white border border-brand-sand text-brand-pine">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-semibold text-brand-slate uppercase">Email Us</span>
+                    <a href="mailto:imani.hcbs@gmail.com" class="font-medium text-brand-navy hover:text-brand-pine transition-colors break-all">
+                      imani.hcbs@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="p-2.5 rounded-lg bg-white border border-brand-sand text-brand-pine">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-semibold text-brand-slate uppercase">Project Area</span>
+                    <span class="font-medium text-brand-charcoal">
+                      Ramsey County, Minnesota
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="p-2.5 rounded-lg bg-white border border-brand-sand text-brand-pine">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-semibold text-brand-slate uppercase">Current Stage</span>
+                    <span class="font-medium text-brand-charcoal">
+                      Predevelopment (Inquiries Welcome)
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Safety disclaimer -->
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+                <div class="font-semibold flex items-center gap-1.5 text-amber-950">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700"></i>
+                  Privacy & Application Notice
+                </div>
+                <p>
+                  Please do not include sensitive personal, financial, or health information. This form is for project inquiries and is <strong>not a housing application</strong>.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Contact Form Right Column -->
+          <div class="lg:col-span-7">
+            
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white p-8 sm:p-10 rounded-2xl border border-brand-sand shadow-sm space-y-6">
+              
+              <!-- Form Success Toast (Hidden by default) -->
+              <div id="form-success-banner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm flex items-start gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+                <div class="space-y-1">
+                  <p class="font-bold text-emerald-950">Message Sent Successfully</p>
+                  <p class="text-xs text-emerald-800">
+                    Thank you for reaching out to A Valor Way. Your inquiry has been routed to our team at <code>imani.hcbs@gmail.com</code>. We will respond promptly.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Name -->
+              <div>
+                <label for="contact-name" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                  Your Name <span class="text-brand-crimson">*</span>
+                </label>
+                <input type="text" id="contact-name" name="name" required placeholder="First & Last Name" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all">
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label for="contact-email" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                  Email Address <span class="text-brand-crimson">*</span>
+                </label>
+                <input type="email" id="contact-email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all">
+              </div>
+
+              <!-- Reason for contacting -->
+              <div>
+                <label for="contact-reason" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                  Reason for Contacting Us <span class="text-brand-crimson">*</span>
+                </label>
+                <select id="contact-reason" name="reason" required class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all">
+                  <option value="" disabled selected>Please select a reason...</option>
+                  <option value="Housing updates">Housing updates</option>
+                  <option value="Partnership opportunities">Partnership opportunities</option>
+                  <option value="Community input">Community input</option>
+                  <option value="General question">General question</option>
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="contact-message" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
+                  Message <span class="text-brand-crimson">*</span>
+                </label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="How can we help or collaborate with you?" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all resize-y"></textarea>
+              </div>
+
+              <!-- Checkbox: Email me updates -->
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="subscribe-updates" name="subscribe" checked class="mt-1 w-4 h-4 rounded border-brand-sand text-brand-pine focus:ring-brand-pine">
+                <label for="subscribe-updates" class="text-xs sm:text-sm text-brand-slate cursor-pointer select-none">
+                  Email me future project updates and community news as plans develop.
+                </label>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow hover:shadow-md text-base">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span id="submit-btn-text">Send Message</span>
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+    <!-- 7. ABOUT US SECTION -->
+    <section id="about" class="py-20 bg-brand-cream border-b border-brand-sand/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-4">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+            Our Story & Leadership
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-navy">
+            About Us
+          </h2>
+          <p class="font-serif text-xl sm:text-2xl text-brand-pine font-medium">
+            A Valor Way Recovery Homes, LLC
+          </p>
+        </div>
+
+        <!-- 1. Company Overview Cards -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-brand-sand shadow-sm space-y-8">
+          
+          <div class="max-w-4xl space-y-5 text-base sm:text-lg text-brand-charcoal leading-relaxed">
+            <p>
+              <strong>A Valor Way Recovery Homes, LLC</strong> is a Minnesota-based housing development company committed to creating quality, affordable housing for individuals and families who face barriers to securing stable housing. Our goal is to develop well-maintained, welcoming homes where residents can build stability, independence, and a stronger future.
+            </p>
+            <p class="text-brand-slate text-base leading-relaxed">
+              Our affordable housing initiative focuses on acquiring and rehabilitating residential properties in <strong>Ramsey County, Minnesota</strong>. We believe affordable housing should offer more than a place to live. It should provide dignity, comfort, safety, and a sense of belonging.
+            </p>
+            <p class="text-brand-slate text-base leading-relaxed">
+              Our housing model emphasizes independent living, fair housing practices, and access to voluntary supportive services and community resources.
+            </p>
+          </div>
+
+          <!-- Highlight Pillars -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-brand-sand/60">
+            <div class="flex items-start gap-3.5">
+              <div class="p-2.5 rounded-xl bg-brand-pine/10 text-brand-pine flex-shrink-0">
+                <i data-lucide="home" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-brand-navy text-sm">Property Rehabilitation</h4>
+                <p class="text-xs text-brand-slate">Acquiring and revitalizing homes across Ramsey County to create high-quality housing stock.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="p-2.5 rounded-xl bg-brand-navy/10 text-brand-navy flex-shrink-0">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-brand-navy text-sm">Dignity & Belonging</h4>
+                <p class="text-xs text-brand-slate">Housing designed to provide genuine comfort, safety, and community connection.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="p-2.5 rounded-xl bg-brand-crimson/10 text-brand-crimson flex-shrink-0">
+                <i data-lucide="scale" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-brand-navy text-sm">Fair & Voluntary</h4>
+                <p class="text-xs text-brand-slate">Independent living with full respect for tenant agency and optional support resources.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 2. Meet the Founder -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-brand-sand shadow-sm space-y-8">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Founder Intro & Badges -->
+            <div class="lg:col-span-4 space-y-4 text-center lg:text-left">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-[0.18em] text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+                  Meet the Founder
+                </span>
+              </div>
+              <div class="relative inline-block mx-auto lg:mx-0">
+                <img src="assets/imani-dyrdahl.jpg" alt="Imani Dyrdahl, RN, PHN - Founder and Owner" class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl object-cover object-top shadow-md border-2 border-brand-sand ring-4 ring-brand-cream/80">
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-navy mt-1">
+                  Imani Dyrdahl
+                </h3>
+                <p class="text-sm font-semibold text-brand-crimson">
+                  RN, PHN &bull; Founder and Owner
+                </p>
+              </div>
+
+              <!-- Credential Badges -->
+              <div class="flex flex-wrap gap-2 justify-center lg:justify-start pt-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-cream border border-brand-sand text-brand-navy">
+                  <i data-lucide="award" class="w-3.5 h-3.5 text-brand-pine"></i>
+                  10+ Years Nursing
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-cream border border-brand-sand text-brand-navy">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-pine"></i>
+                  Ramsey County Native
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-cream border border-brand-sand text-brand-navy">
+                  <i data-lucide="building" class="w-3.5 h-3.5 text-brand-pine"></i>
+                  Ramsey County EDD Cohort
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Founder Bio -->
+            <div class="lg:col-span-8 space-y-4 text-base text-brand-slate leading-relaxed lg:border-l lg:border-brand-sand/60 lg:pl-8">
+              <p>
+                <strong>Imani Dyrdahl</strong> was born and raised in Ramsey County, Minnesota. She is a Registered Nurse and Public Health Nurse with more than 10 years of experience supporting individuals and families facing health, social, and economic challenges.
+              </p>
+              <p>
+                Throughout her nursing career, Imani has witnessed how housing instability directly affects people’s health, well-being, and ability to move forward in life.
+              </p>
+              <p>
+                She previously co-founded a home- and community-based services organization, where she gained extensive experience in program management, care coordination, scheduling, intake, and developing individualized service plans.
+              </p>
+              <p>
+                Imani is currently participating in <strong>Ramsey County’s Emerging &amp; Diverse Developers (EDD) program</strong> and working with experienced business development advisors to strengthen her knowledge of housing development, property acquisition, financing, and long-term operations.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- 3. Our Commitment -->
+        <div class="bg-white rounded-3xl p-8 sm:p-12 border border-brand-sand shadow-sm space-y-8">
+          
+          <div class="max-w-3xl space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-pine">Core Principles</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-navy">
+              Our Commitment
+            </h3>
+            <p class="text-brand-slate text-base leading-relaxed">
+              A Valor Way is committed to responsible property ownership, quality rehabilitation, fair and consistent rental practices, and long-term community investment.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand space-y-2">
+              <div class="flex items-center gap-2.5 text-brand-pine font-bold text-base">
+                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+                Responsible Property Ownership
+              </div>
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Dedicated stewardship of rehabilitated homes, prioritizing proactive maintenance, tenant comfort, and neighborhood safety.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand space-y-2">
+              <div class="flex items-center gap-2.5 text-brand-pine font-bold text-base">
+                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+                Quality Rehabilitation
+              </div>
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Investing in physical property upgrades that ensure safe, durable, and dignified living environments.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand space-y-2">
+              <div class="flex items-center gap-2.5 text-brand-pine font-bold text-base">
+                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+                Fair &amp; Consistent Rental Practices
+              </div>
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Rooted in Fair Housing principles that evaluate applicants with equity, transparency, and a focus on forward momentum.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-cream border border-brand-sand space-y-2">
+              <div class="flex items-center gap-2.5 text-brand-pine font-bold text-base">
+                <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+                Voluntary Support &amp; Community Connection
+              </div>
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Our properties provide independent rental housing with voluntary access to services. Participation is never a condition of tenancy.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Closing Affirmation Banner -->
+          <div class="p-6 rounded-2xl bg-brand-pine text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+            <div class="space-y-1">
+              <h4 class="font-serif text-xl sm:text-2xl font-bold">
+                &ldquo;We believe everyone deserves a safe, welcoming place to call home.&rdquo;
+              </h4>
+              <p class="text-emerald-100 text-xs">
+                A Valor Way Recovery Homes, LLC &bull; Ramsey County, Minnesota
+              </p>
+            </div>
+            <a href="#contact" class="flex-shrink-0 px-6 py-3 rounded-xl bg-white text-brand-navy hover:bg-brand-cream font-semibold text-sm transition-colors shadow">
+              Connect With Us
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-brand-navy-dark text-slate-300 py-16 border-t border-brand-navy">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <!-- Brand Info -->
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="assets/logo.jpg" alt="A Valor Way Logo" class="h-12 w-auto object-contain rounded bg-white p-1">
+            <span class="font-serif font-bold text-2xl text-white tracking-tight">
+              A Valor Way
+            </span>
+          </div>
+          <p class="text-sm text-slate-300 max-w-md leading-relaxed">
+            Affordable multifamily housing with voluntary supportive services, promoting dignity, stability, and independence.
+          </p>
+          <div class="text-xs text-slate-400 space-y-1">
+            <p><strong>Location:</strong> Ramsey County, Minnesota</p>
+            <p><strong>Contact:</strong> <a href="mailto:imani.hcbs@gmail.com" class="text-emerald-300 hover:underline">imani.hcbs@gmail.com</a></p>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400">Navigation</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#mission" class="hover:text-white transition-colors">Our Mission & Vision</a></li>
+            <li><a href="#why-housing-matters" class="hover:text-white transition-colors">Why Housing Matters</a></li>
+            <li><a href="#housing-support" class="hover:text-white transition-colors">Housing & Support</a></li>
+            <li><a href="#updates" class="hover:text-white transition-colors">Project Updates</a></li>
+            <li><a href="#partnerships" class="hover:text-white transition-colors">Community & Partnerships</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Compliance & Predevelopment Badge -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400">Project Status</h4>
+          <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Predevelopment Stage
+            </span>
+            <p class="text-slate-300 leading-relaxed">
+              Housing applications are not currently open. All plans, timing, and development milestones are subject to confirmation.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Legal & Disclaimer Bar -->
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>
+          &copy; <span id="current-year"></span> A Valor Way. All rights reserved.
+        </p>
+        <p class="text-center sm:text-right">
+          Equal Housing Opportunity &bull; Voluntary Supportive Services Model
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- MODAL: GET PROJECT UPDATES -->
+  <div id="updates-modal" class="fixed inset-0 z-50 hidden bg-brand-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-brand-sand shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+      
+      <button onclick="closeUpdatesModal()" class="absolute top-5 right-5 p-2 rounded-full text-brand-slate hover:text-brand-charcoal hover:bg-brand-cream-dark transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-4">
+        
+        <div class="w-12 h-12 rounded-2xl bg-brand-pine/10 flex items-center justify-center text-brand-pine">
+          <i data-lucide="bell-ring" class="w-6 h-6"></i>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-brand-navy" id="modal-title">Sign Up for Project Updates</h3>
+          <p class="text-sm text-brand-slate mt-1">
+            Follow our progress as A Valor Way advances predevelopment for affordable housing in Ramsey County.
+          </p>
+        </div>
+
+        <form id="updates-modal-form" onsubmit="handleModalSubscribe(event)" class="space-y-4 pt-2">
+          
+          <div id="modal-success-banner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs">
+            <strong>Thank you!</strong> You’ve been added to our project updates list. We’ll notify you when milestones are reached.
+          </div>
+
+          <div>
+            <label for="modal-name" class="block text-xs font-semibold text-brand-charcoal mb-1">Your Name</label>
+            <input type="text" id="modal-name" required placeholder="Jane Doe" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-pine">
+          </div>
+
+          <div>
+            <label for="modal-email" class="block text-xs font-semibold text-brand-charcoal mb-1">Email Address</label>
+            <input type="email" id="modal-email" required placeholder="jane@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-pine">
+          </div>
+
+          <div class="p-3 bg-brand-cream rounded-xl border border-brand-sand text-xs text-brand-slate space-y-1">
+            <p class="font-semibold text-brand-charcoal">Disclaimer Notice</p>
+            <p>
+              Joining the project updates list does not reserve a home or place you on a housing waiting list. Housing applications are not yet open.
+            </p>
+          </div>
+
+          <button type="submit" id="modal-submit-btn" class="w-full py-3 rounded-xl font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all text-sm shadow">
+            Confirm & Subscribe
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script src="assets/app.js"></script>
+</body>
+</html>
