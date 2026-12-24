@@ -1,54 +1,67 @@
-# A Valor Way — Website Prototype
+# A Valor Way — Website
 
-Production-ready, accessible, mobile-responsive single-page landing site for **A Valor Way (Recovery Homes)** in Ramsey County, Minnesota.
+Production-ready, accessible, mobile-responsive single-page website for **A Valor Way Recovery Homes, LLC** in Ramsey County, Minnesota.
 
-## 📁 Project Structure
+- **Live Domain:** [https://avalorway.net](https://avalorway.net)
+- **Repository:** [https://github.com/Chillguyxrpl/AValorWay](https://github.com/Chillguyxrpl/AValorWay)
+- **Hosting:** GitHub Pages (with GoDaddy DNS)
+
+## Project Structure
 
 ```
 a-valor-way/
 ├── assets/
-│   ├── logo.jpg       # Brand emblem featuring A Valor Way / Recovery Homes
-│   └── app.js         # Interactive form handling, modals, navigation & accessibility
-├── index.html         # Complete responsive single-page application
-└── README.md          # Setup and deployment instructions
+│   ├── app.js             # Modals, alias-routed FormSubmit AJAX, mobile nav & accessibility
+│   ├── imani-dyrdahl.jpg  # Founder portrait
+│   └── logo.jpg           # Brand emblem featuring A Valor Way / Recovery Homes
+├── .nojekyll              # Disables Jekyll processing on GitHub Pages
+├── CNAME                  # Custom domain binding (avalorway.net)
+├── index.html             # Complete responsive single-page website
+├── robots.txt             # Search engine crawl rules & sitemap reference
+├── sitemap.xml            # XML sitemap for avalorway.net
+└── README.md              # Documentation & launch instructions
 ```
 
-## 🚀 Running Locally
+## Email Alias Routing
 
-The local preview server is already running for you at:
-**[http://localhost:8080](http://localhost:8080)**
+The **Contact Us** pop-up modal routes submissions directly to the appropriate `@avalorway.net` inbox based on the selected dropdown option:
 
-You can also simply double-click `index.html` to open it in any modern browser.
+| Dropdown Option | Routes To |
+| :--- | :--- |
+| General Questions | `info@avalorway.net` |
+| Housing Inquiries & Updates | `inquiries@avalorway.net` |
+| Partnership Opportunities | `partnerships@avalorway.net` |
+| Referrals | `referrals@avalorway.net` |
 
----
+The **Get Project Updates** pop-up modal routes signups directly to `inquiries@avalorway.net`.
 
-## 📬 Connecting Live Form Submissions to `imani.hcbs@gmail.com`
+## One-Time FormSubmit Activation
 
-Currently, form submissions validate inputs, log inquiries to browser storage, and display a user confirmation toast. When ready to receive submissions directly by email:
+Both pop-up modals submit via [FormSubmit](https://formsubmit.co) (`https://formsubmit.co/ajax/<alias>`), with an automatic `mailto:` fallback if delivery fails.
 
-### Option A: Free Formspree Setup (Recommended — 2 minutes)
-1. Go to [https://formspree.io](https://formspree.io) and register with `imani.hcbs@gmail.com`.
-2. Click **Create Form** and name it `A Valor Way Inquiries`.
-3. Copy your unique Formspree URL (e.g., `https://formspree.io/f/xyzabced`).
-4. In `index.html`, update line 400:
-   ```html
-   <form id="contact-form" action="https://formspree.io/f/YOUR_ENDPOINT" method="POST">
-   ```
-5. Every time someone submits the form, an email will arrive directly in `imani.hcbs@gmail.com`.
+Once `https://avalorway.net` is live:
+1. Open the **Contact Us** pop-up on `https://avalorway.net` and send **1 test message** for each of the 4 dropdown options (`General Questions`, `Housing Inquiries & Updates`, `Partnership Opportunities`, `Referrals`).
+2. Open each inbox (`info@avalorway.net`, `inquiries@avalorway.net`, `partnerships@avalorway.net`, `referrals@avalorway.net`) and click the **"Activate Form"** confirmation link sent by FormSubmit.
+3. After activation, all future form submissions will deliver directly to the matching alias inbox (including `inquiries@avalorway.net` for the Project Updates modal).
 
-### Option B: Free Web3Forms Setup
-1. Enter `imani.hcbs@gmail.com` at [https://web3forms.com](https://web3forms.com) to generate an Access Key.
-2. Add the hidden input to `index.html`:
-   ```html
-   <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
-   ```
+## GoDaddy DNS + GitHub Pages Setup
 
----
+### 1. GoDaddy DNS Records (for `avalorway.net`)
+Keep any existing **MX** and **TXT** records intact so your `@avalorway.net` email continues working normally.
 
-## 🌐 Free Custom Domain Hosting
+Add/update these web records:
 
-When your sister purchases her domain (e.g. `avalorway.org` or `avalorway.com`), you can host this site for **$0/month forever** with automated SSL on:
-- **Cloudflare Pages** (Fastest global CDN, free SSL)
-- **Netlify** (Drag-and-drop folder upload, free SSL)
-- **GitHub Pages** (Free repository hosting)
-- **Vercel**
+| Type | Name | Value | TTL |
+| :--- | :--- | :--- | :--- |
+| `A` | `@` | `185.199.108.153` | Default / 1 Hour |
+| `A` | `@` | `185.199.109.153` | Default / 1 Hour |
+| `A` | `@` | `185.199.110.153` | Default / 1 Hour |
+| `A` | `@` | `185.199.111.153` | Default / 1 Hour |
+| `CNAME` | `www` | `chillguyxrpl.github.io` | Default / 1 Hour |
+
+### 2. GitHub Pages Settings
+1. Go to `https://github.com/Chillguyxrpl/AValorWay/settings/pages`.
+2. Under **Build and deployment** → **Source**, choose **Deploy from a branch**.
+3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
+4. Confirm **Custom domain** shows `avalorway.net` (loaded from the `CNAME` file).
+5. Once the DNS check passes (typically 10–60 minutes), check **Enforce HTTPS**.

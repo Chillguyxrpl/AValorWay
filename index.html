@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Valor Way | Affordable Multifamily Housing & Voluntary Support</title>
   <meta name="description" content="A Valor Way is creating safe, quality, affordable multifamily housing with voluntary supportive services in Ramsey County, Minnesota. Currently in predevelopment.">
+  <link rel="canonical" href="https://avalorway.net/">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avalorway.net/">
+  <meta property="og:site_name" content="A Valor Way">
+  <meta property="og:title" content="A Valor Way | Affordable Multifamily Housing & Voluntary Support">
+  <meta property="og:description" content="A Valor Way is creating safe, quality, affordable multifamily housing with voluntary supportive services in Ramsey County, Minnesota. Currently in predevelopment.">
+  <meta property="og:image" content="https://avalorway.net/assets/logo.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Valor Way | Affordable Multifamily Housing & Voluntary Support">
+  <meta name="twitter:description" content="A Valor Way is creating safe, quality, affordable multifamily housing with voluntary supportive services in Ramsey County, Minnesota. Currently in predevelopment.">
+  <meta name="twitter:image" content="https://avalorway.net/assets/logo.jpg">
   
   <!-- Favicon / Logo -->
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
@@ -119,9 +134,9 @@
 
         <!-- Right Action Button -->
         <div class="hidden sm:flex items-center gap-3">
-          <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow-sm hover:shadow hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand-pine focus:ring-offset-2">
+          <button type="button" onclick="openContactModal()" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow-sm hover:shadow hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand-pine focus:ring-offset-2">
             Contact Us
-          </a>
+          </button>
         </div>
 
         <!-- Mobile Menu Hamburger Button -->
@@ -143,10 +158,10 @@
       <a href="#partnerships" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">Community & Partnerships</a>
       <a href="#about" class="block py-2 text-base font-semibold text-brand-navy hover:text-brand-pine mobile-nav-link">About Us</a>
       <div class="pt-4 border-t border-brand-cream-dark flex flex-col gap-2.5">
-        <a href="#contact" class="w-full text-center py-3 rounded-lg text-sm font-semibold text-white bg-brand-pine hover:bg-brand-pine-light mobile-nav-link">
+        <button type="button" onclick="closeMobileMenu(); openContactModal()" class="w-full text-center py-3 rounded-lg text-sm font-semibold text-white bg-brand-pine hover:bg-brand-pine-light">
           Contact Us
-        </a>
-        <button onclick="openUpdatesModal()" class="w-full text-center py-2.5 rounded-lg text-sm font-semibold text-brand-navy bg-brand-cream-dark hover:bg-brand-sand">
+        </button>
+        <button type="button" onclick="closeMobileMenu(); openUpdatesModal()" class="w-full text-center py-2.5 rounded-lg text-sm font-semibold text-brand-navy bg-brand-cream-dark hover:bg-brand-sand">
           Get Project Updates
         </button>
       </div>
@@ -156,7 +171,7 @@
   <main class="flex-grow">
     
     <!-- 1. HERO SECTION -->
-    <section id="home" class="hero-mesh relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden border-b border-brand-sand/60">
+    <section id="home" class="hero-mesh relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden border-b border-brand-sand/60 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -192,10 +207,10 @@
                 Get Project Updates
               </button>
 
-              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-brand-navy bg-white border border-brand-sand hover:bg-brand-cream-dark transition-all shadow-sm hover:shadow text-base focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2">
+              <button type="button" onclick="openContactModal()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-brand-navy bg-white border border-brand-sand hover:bg-brand-cream-dark transition-all shadow-sm hover:shadow text-base focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2">
                 <i data-lucide="mail" class="w-4 h-4 text-brand-slate"></i>
                 Contact Us
-              </a>
+              </button>
             </div>
 
             <!-- Notice Callout -->
@@ -259,7 +274,7 @@
     </section>
 
     <!-- 2. MISSION & VISION SECTION -->
-    <section id="mission" class="py-20 bg-white border-b border-brand-sand/60">
+    <section id="mission" class="py-20 bg-white border-b border-brand-sand/60 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
@@ -322,7 +337,7 @@
     </section>
 
     <!-- 2.5 WHY HOUSING MATTERS (DATA & THE PURPOSE) -->
-    <section id="why-housing-matters" class="py-20 bg-brand-cream/60 border-b border-brand-sand/60">
+    <section id="why-housing-matters" class="py-20 bg-brand-cream/60 border-b border-brand-sand/60 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         <!-- Section Header -->
@@ -515,7 +530,7 @@
     </section>
 
     <!-- 3. HOUSING & VOLUNTARY SUPPORT -->
-    <section id="housing-support" class="py-20 bg-brand-cream border-b border-brand-sand/60">
+    <section id="housing-support" class="py-20 bg-brand-cream border-b border-brand-sand/60 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
@@ -628,7 +643,7 @@
     </section>
 
     <!-- 4. PROJECT UPDATES & ROADMAP -->
-    <section id="updates" class="py-20 bg-white border-b border-brand-sand/60">
+    <section id="updates" class="py-20 bg-white border-b border-brand-sand/60 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
@@ -740,7 +755,7 @@
     </section>
 
     <!-- 5. COMMUNITY & PARTNERSHIPS -->
-    <section id="partnerships" class="py-20 bg-brand-cream border-b border-brand-sand/60">
+    <section id="partnerships" class="py-20 bg-brand-cream border-b border-brand-sand/60 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -763,10 +778,10 @@
             </p>
 
             <div class="pt-2">
-              <a href="#contact" onclick="setContactReason('Partnership opportunities')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-brand-navy hover:bg-brand-navy-light transition-all shadow text-base">
+              <button type="button" onclick="openContactModal('Partnership Opportunities')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-brand-navy hover:bg-brand-navy-light transition-all shadow text-base">
                 <i data-lucide="handshake" class="w-4 h-4"></i>
                 Discuss a Partnership
-              </a>
+              </button>
             </div>
           </div>
 
@@ -816,11 +831,11 @@
       </div>
     </section>
 
-    <!-- 6. CONTACT SECTION -->
-    <section id="contact" class="py-20 bg-white border-b border-brand-sand/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+    <!-- 6. CONTACT DIRECTORY SECTION -->
+    <section id="contact" class="py-20 bg-white border-b border-brand-sand/60 scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <div class="text-center max-w-3xl mx-auto space-y-4">
           <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
             Get in Touch
           </span>
@@ -828,153 +843,134 @@
             Connect with A Valor Way
           </h2>
           <p class="text-base sm:text-lg text-brand-slate">
-            Have a question about the project, future housing opportunities, or partnerships? We’d like to hear from you.
+            Have a question about the project, future housing opportunities, partnerships, or referrals? Reach the right inbox directly or send us a message.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto items-start">
-          
-          <!-- Contact Info Left Column -->
-          <div class="lg:col-span-5 space-y-6">
-            
-            <div class="bg-brand-cream p-8 rounded-2xl border border-brand-sand space-y-6">
-              
+        <!-- 4-Column Alias Directory -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+          <!-- General Questions -->
+          <div class="bg-brand-cream rounded-2xl p-6 border border-brand-sand flex flex-col justify-between space-y-5 hover:shadow-md transition-shadow">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-brand-pine/10 text-brand-pine flex items-center justify-center">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
               <div>
-                <h3 class="font-serif text-xl font-bold text-brand-navy">Project Information</h3>
-                <p class="text-sm text-brand-slate mt-1">Direct communication with our predevelopment team.</p>
+                <h3 class="font-serif text-lg font-bold text-brand-navy">General Questions</h3>
+                <a href="mailto:info@avalorway.net" class="text-xs font-semibold text-brand-pine hover:underline break-all">
+                  info@avalorway.net
+                </a>
               </div>
-
-              <div class="space-y-4 text-sm">
-                
-                <div class="flex items-start gap-3">
-                  <div class="p-2.5 rounded-lg bg-white border border-brand-sand text-brand-pine">
-                    <i data-lucide="mail" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="block text-xs font-semibold text-brand-slate uppercase">Email Us</span>
-                    <a href="mailto:imani.hcbs@gmail.com" class="font-medium text-brand-navy hover:text-brand-pine transition-colors break-all">
-                      imani.hcbs@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <div class="p-2.5 rounded-lg bg-white border border-brand-sand text-brand-pine">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="block text-xs font-semibold text-brand-slate uppercase">Project Area</span>
-                    <span class="font-medium text-brand-charcoal">
-                      Ramsey County, Minnesota
-                    </span>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3">
-                  <div class="p-2.5 rounded-lg bg-white border border-brand-sand text-brand-pine">
-                    <i data-lucide="clock" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="block text-xs font-semibold text-brand-slate uppercase">Current Stage</span>
-                    <span class="font-medium text-brand-charcoal">
-                      Predevelopment (Inquiries Welcome)
-                    </span>
-                  </div>
-                </div>
-
-              </div>
-
-              <!-- Safety disclaimer -->
-              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
-                <div class="font-semibold flex items-center gap-1.5 text-amber-950">
-                  <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700"></i>
-                  Privacy & Application Notice
-                </div>
-                <p>
-                  Please do not include sensitive personal, financial, or health information. This form is for project inquiries and is <strong>not a housing application</strong>.
-                </p>
-              </div>
-
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Project overview, community input, media, and general inquiries.
+              </p>
             </div>
-
+            <button type="button" onclick="openContactModal('General Questions')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Send Message
+            </button>
           </div>
 
-          <!-- Contact Form Right Column -->
-          <div class="lg:col-span-7">
-            
-            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white p-8 sm:p-10 rounded-2xl border border-brand-sand shadow-sm space-y-6">
-              
-              <!-- Form Success Toast (Hidden by default) -->
-              <div id="form-success-banner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm flex items-start gap-3">
-                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
-                <div class="space-y-1">
-                  <p class="font-bold text-emerald-950">Message Sent Successfully</p>
-                  <p class="text-xs text-emerald-800">
-                    Thank you for reaching out to A Valor Way. Your inquiry has been routed to our team at <code>imani.hcbs@gmail.com</code>. We will respond promptly.
-                  </p>
-                </div>
+          <!-- Housing Inquiries & Updates -->
+          <div class="bg-brand-cream rounded-2xl p-6 border border-brand-sand flex flex-col justify-between space-y-5 hover:shadow-md transition-shadow">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-brand-navy/10 text-brand-navy flex items-center justify-center">
+                <i data-lucide="home" class="w-5 h-5"></i>
               </div>
-
-              <!-- Name -->
               <div>
-                <label for="contact-name" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
-                  Your Name <span class="text-brand-crimson">*</span>
-                </label>
-                <input type="text" id="contact-name" name="name" required placeholder="First & Last Name" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all">
+                <h3 class="font-serif text-lg font-bold text-brand-navy">Housing Inquiries &amp; Updates</h3>
+                <a href="mailto:inquiries@avalorway.net" class="text-xs font-semibold text-brand-navy hover:underline break-all">
+                  inquiries@avalorway.net
+                </a>
               </div>
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Future housing details, timeline milestones, and updates list questions.
+              </p>
+            </div>
+            <button type="button" onclick="openContactModal('Housing Inquiries & Updates')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-brand-navy hover:bg-brand-navy-light transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Send Inquiry
+            </button>
+          </div>
 
-              <!-- Email -->
+          <!-- Partnership Opportunities -->
+          <div class="bg-brand-cream rounded-2xl p-6 border border-brand-sand flex flex-col justify-between space-y-5 hover:shadow-md transition-shadow">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-brand-pine/10 text-brand-pine flex items-center justify-center">
+                <i data-lucide="handshake" class="w-5 h-5"></i>
+              </div>
               <div>
-                <label for="contact-email" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
-                  Email Address <span class="text-brand-crimson">*</span>
-                </label>
-                <input type="email" id="contact-email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all">
+                <h3 class="font-serif text-lg font-bold text-brand-navy">Partnership Opportunities</h3>
+                <a href="mailto:partnerships@avalorway.net" class="text-xs font-semibold text-brand-pine hover:underline break-all">
+                  partnerships@avalorway.net
+                </a>
               </div>
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Funding, development, civic agencies, and supportive service providers.
+              </p>
+            </div>
+            <button type="button" onclick="openContactModal('Partnership Opportunities')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Discuss Partnership
+            </button>
+          </div>
 
-              <!-- Reason for contacting -->
+          <!-- Referrals -->
+          <div class="bg-brand-cream rounded-2xl p-6 border border-brand-sand flex flex-col justify-between space-y-5 hover:shadow-md transition-shadow">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-brand-crimson/10 text-brand-crimson flex items-center justify-center">
+                <i data-lucide="user-plus" class="w-5 h-5"></i>
+              </div>
               <div>
-                <label for="contact-reason" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
-                  Reason for Contacting Us <span class="text-brand-crimson">*</span>
-                </label>
-                <select id="contact-reason" name="reason" required class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all">
-                  <option value="" disabled selected>Please select a reason...</option>
-                  <option value="Housing updates">Housing updates</option>
-                  <option value="Partnership opportunities">Partnership opportunities</option>
-                  <option value="Community input">Community input</option>
-                  <option value="General question">General question</option>
-                </select>
+                <h3 class="font-serif text-lg font-bold text-brand-navy">Referrals</h3>
+                <a href="mailto:referrals@avalorway.net" class="text-xs font-semibold text-brand-crimson hover:underline break-all">
+                  referrals@avalorway.net
+                </a>
               </div>
-
-              <!-- Message -->
-              <div>
-                <label for="contact-message" class="block text-sm font-semibold text-brand-charcoal mb-1.5">
-                  Message <span class="text-brand-crimson">*</span>
-                </label>
-                <textarea id="contact-message" name="message" rows="4" required placeholder="How can we help or collaborate with you?" class="w-full px-4 py-3 rounded-xl border border-brand-sand bg-brand-cream/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-pine text-sm text-brand-charcoal transition-all resize-y"></textarea>
-              </div>
-
-              <!-- Checkbox: Email me updates -->
-              <div class="flex items-start gap-3">
-                <input type="checkbox" id="subscribe-updates" name="subscribe" checked class="mt-1 w-4 h-4 rounded border-brand-sand text-brand-pine focus:ring-brand-pine">
-                <label for="subscribe-updates" class="text-xs sm:text-sm text-brand-slate cursor-pointer select-none">
-                  Email me future project updates and community news as plans develop.
-                </label>
-              </div>
-
-              <!-- Submit Button -->
-              <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow hover:shadow-md text-base">
-                <i data-lucide="send" class="w-4 h-4"></i>
-                <span id="submit-btn-text">Send Message</span>
-              </button>
-
-            </form>
-
+              <p class="text-xs text-brand-slate leading-relaxed">
+                Provider coordination and future referral network connections.
+              </p>
+            </div>
+            <button type="button" onclick="openContactModal('Referrals')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-brand-crimson hover:bg-brand-crimson-light transition-colors">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Send Referral Inquiry
+            </button>
           </div>
 
         </div>
 
+        <!-- Bottom Project Info & Action Bar -->
+        <div class="bg-brand-cream/70 rounded-2xl p-6 sm:p-8 border border-brand-sand flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-brand-charcoal">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-brand-pine"></i>
+                <strong>Project Area:</strong> Ramsey County, Minnesota
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-brand-pine"></i>
+                <strong>Current Stage:</strong> Predevelopment (Inquiries Welcome)
+              </span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5"></i>
+              <p>
+                <strong>Privacy &amp; Application Notice:</strong> Please do not include sensitive personal, financial, or health information. This form is for project inquiries and is <strong>not a housing application</strong>.
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="openContactModal()" class="flex-shrink-0 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all shadow hover:shadow-md text-sm sm:text-base">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            Open Contact Form
+          </button>
+        </div>
+
+      </div>
+    </section>
+
     <!-- 7. ABOUT US SECTION -->
-    <section id="about" class="py-20 bg-brand-cream border-b border-brand-sand/60">
+    <section id="about" class="py-20 bg-brand-cream border-b border-brand-sand/60 scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         <!-- Section Header -->
@@ -1168,9 +1164,9 @@
                 A Valor Way Recovery Homes, LLC &bull; Ramsey County, Minnesota
               </p>
             </div>
-            <a href="#contact" class="flex-shrink-0 px-6 py-3 rounded-xl bg-white text-brand-navy hover:bg-brand-cream font-semibold text-sm transition-colors shadow">
+            <button type="button" onclick="openContactModal()" class="flex-shrink-0 px-6 py-3 rounded-xl bg-white text-brand-navy hover:bg-brand-cream font-semibold text-sm transition-colors shadow">
               Connect With Us
-            </a>
+            </button>
           </div>
 
         </div>
@@ -1199,7 +1195,7 @@
           </p>
           <div class="text-xs text-slate-400 space-y-1">
             <p><strong>Location:</strong> Ramsey County, Minnesota</p>
-            <p><strong>Contact:</strong> <a href="mailto:imani.hcbs@gmail.com" class="text-emerald-300 hover:underline">imani.hcbs@gmail.com</a></p>
+            <p><strong>Contact:</strong> <a href="mailto:info@avalorway.net" class="text-emerald-300 hover:underline">info@avalorway.net</a></p>
           </div>
         </div>
 
@@ -1247,11 +1243,122 @@
     </div>
   </footer>
 
+  <!-- MODAL: CONTACT US -->
+  <div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onclick="if (event.target === this) closeContactModal()" class="fixed inset-0 z-50 hidden bg-brand-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-brand-sand shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+
+      <button type="button" onclick="closeContactModal()" aria-label="Close contact dialog" class="absolute top-5 right-5 p-2 rounded-full text-brand-slate hover:text-brand-charcoal hover:bg-brand-cream-dark transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="space-y-4">
+
+        <div class="w-12 h-12 rounded-2xl bg-brand-pine/10 flex items-center justify-center text-brand-pine">
+          <i data-lucide="mail" class="w-6 h-6"></i>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-brand-navy" id="contact-modal-title">Connect with A Valor Way</h3>
+          <p class="text-sm text-brand-slate mt-1">
+            Select a topic below so your message routes directly to the right team inbox.
+          </p>
+        </div>
+
+        <!-- Form Success Banner -->
+        <div id="form-success-banner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs flex items-start gap-2.5">
+          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+          <div class="space-y-1">
+            <p class="font-bold text-emerald-950">Message Sent Successfully</p>
+            <p>
+              Thank you for reaching out to A Valor Way. Your message was sent to <code id="contact-routed-email" class="font-semibold">info@avalorway.net</code>. We will respond promptly.
+            </p>
+          </div>
+        </div>
+
+        <!-- Form Error Banner -->
+        <div id="form-error-banner" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs flex items-start gap-2.5">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5"></i>
+          <div class="space-y-1">
+            <p class="font-bold text-red-950">Unable to Send Automatically</p>
+            <p>
+              Please try again or send your message directly via email to
+              <a id="contact-fallback-mailto" href="mailto:info@avalorway.net" class="font-semibold underline break-all">info@avalorway.net</a>.
+            </p>
+          </div>
+        </div>
+
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4 pt-1">
+          <!-- Honeypot anti-spam field -->
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+
+          <div>
+            <label for="contact-name" class="block text-xs font-semibold text-brand-charcoal mb-1">
+              Your Name <span class="text-brand-crimson">*</span>
+            </label>
+            <input type="text" id="contact-name" name="name" required placeholder="First &amp; Last Name" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand bg-brand-cream/30 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-pine">
+          </div>
+
+          <div>
+            <label for="contact-email" class="block text-xs font-semibold text-brand-charcoal mb-1">
+              Email Address <span class="text-brand-crimson">*</span>
+            </label>
+            <input type="email" id="contact-email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand bg-brand-cream/30 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-pine">
+          </div>
+
+          <div>
+            <label for="contact-reason" class="block text-xs font-semibold text-brand-charcoal mb-1">
+              Reason for Contacting Us <span class="text-brand-crimson">*</span>
+            </label>
+            <select id="contact-reason" name="reason" required onchange="updateContactRoutingHint()" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand bg-brand-cream/30 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-pine">
+              <option value="" disabled selected>Please select a reason...</option>
+              <option value="General Questions">General Questions</option>
+              <option value="Housing Inquiries & Updates">Housing Inquiries &amp; Updates</option>
+              <option value="Partnership Opportunities">Partnership Opportunities</option>
+              <option value="Referrals">Referrals</option>
+            </select>
+            <p id="contact-routing-hint" class="hidden mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-pine/10 text-brand-pine text-[11px] font-medium">
+              <i data-lucide="corner-down-right" class="w-3 h-3"></i>
+              Routes directly to: <strong id="contact-routing-email">info@avalorway.net</strong>
+            </p>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-xs font-semibold text-brand-charcoal mb-1">
+              Message <span class="text-brand-crimson">*</span>
+            </label>
+            <textarea id="contact-message" name="message" rows="3" required placeholder="How can we help or collaborate with you?" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand bg-brand-cream/30 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-pine resize-y"></textarea>
+          </div>
+
+          <div class="flex items-start gap-2.5">
+            <input type="checkbox" id="subscribe-updates" name="subscribe" checked class="mt-0.5 w-4 h-4 rounded border-brand-sand text-brand-pine focus:ring-brand-pine">
+            <label for="subscribe-updates" class="text-xs text-brand-slate cursor-pointer select-none">
+              Email me future project updates and community news as plans develop.
+            </label>
+          </div>
+
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5"></i>
+            <p>
+              Please do not include sensitive personal, financial, or health information. This form is for project inquiries and is <strong>not a housing application</strong>.
+            </p>
+          </div>
+
+          <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-white bg-brand-pine hover:bg-brand-pine-light transition-all text-sm shadow">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span id="submit-btn-text">Send Message</span>
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: GET PROJECT UPDATES -->
-  <div id="updates-modal" class="fixed inset-0 z-50 hidden bg-brand-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-brand-sand shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+  <div id="updates-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if (event.target === this) closeUpdatesModal()" class="fixed inset-0 z-50 hidden bg-brand-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-brand-sand shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
       
-      <button onclick="closeUpdatesModal()" class="absolute top-5 right-5 p-2 rounded-full text-brand-slate hover:text-brand-charcoal hover:bg-brand-cream-dark transition-colors">
+      <button type="button" onclick="closeUpdatesModal()" aria-label="Close updates dialog" class="absolute top-5 right-5 p-2 rounded-full text-brand-slate hover:text-brand-charcoal hover:bg-brand-cream-dark transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
@@ -1269,9 +1376,16 @@
         </div>
 
         <form id="updates-modal-form" onsubmit="handleModalSubscribe(event)" class="space-y-4 pt-2">
+          <!-- Honeypot anti-spam field -->
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
           
           <div id="modal-success-banner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs">
             <strong>Thank you!</strong> You’ve been added to our project updates list. We’ll notify you when milestones are reached.
+          </div>
+
+          <div id="modal-error-banner" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs">
+            <strong>Unable to subscribe automatically.</strong> Please try again or email
+            <a id="modal-fallback-mailto" href="mailto:inquiries@avalorway.net" class="font-semibold underline break-all">inquiries@avalorway.net</a> directly.
           </div>
 
           <div>
