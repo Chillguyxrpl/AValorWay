@@ -236,7 +236,20 @@ async function handleContactSubmit(event) {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !(data.success === 'true' || data.success === true)) {
-      throw new Error(data.message || 'Form submission failed');
+      const serverMsg = typeof data.message === 'string' ? data.message : '';
+      if (/activat/i.test(serverMsg)) {
+        if (errorBanner) {
+          errorBanner.className = 'p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-start gap-2.5';
+          errorBanner.innerHTML =
+            '<div class="space-y-1">' +
+            '<p class="font-bold text-amber-950">One-Time Inbox Activation Sent</p>' +
+            `<p>FormSubmit sent an <strong>Activate Form</strong> link to <strong>${targetEmail}</strong>. Check that inbox (and Spam/Junk), click the link once, and then submit again.</p>` +
+            '</div>';
+          errorBanner.classList.remove('hidden');
+        }
+        return;
+      }
+      throw new Error(serverMsg || 'Form submission failed');
     }
 
     if (routedEmailEl) routedEmailEl.textContent = targetEmail;
@@ -309,7 +322,17 @@ async function handleModalSubscribe(event) {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !(data.success === 'true' || data.success === true)) {
-      throw new Error(data.message || 'Subscription failed');
+      const serverMsg = typeof data.message === 'string' ? data.message : '';
+      if (/activat/i.test(serverMsg)) {
+        if (errorBanner) {
+          errorBanner.className = 'p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs';
+          errorBanner.innerHTML =
+            `<strong>One-Time Activation Sent:</strong> Please check <strong>${UPDATES_EMAIL}</strong> (and Spam/Junk) and click <strong>Activate Form</strong>, then try again.`;
+          errorBanner.classList.remove('hidden');
+        }
+        return;
+      }
+      throw new Error(serverMsg || 'Subscription failed');
     }
 
     if (successBanner) successBanner.classList.remove('hidden');
