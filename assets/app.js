@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Rolling Gallery State & Controls
 let galleryPausedByUser = false;
 let galleryHovered = false;
+let galleryScrollPos = 0;
 let galleryRafId = null;
 let galleryLastTime = 0;
 
@@ -77,33 +78,40 @@ function initRollingGallery() {
   const track = document.getElementById('gallery-track');
   if (!viewport || !track) return;
 
-  // Respect reduced motion preferences
-  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) {
-    galleryPausedByUser = true;
-    syncGalleryToggleUi();
-  }
+  galleryScrollPos = viewport.scrollLeft;
 
   viewport.addEventListener('mouseenter', () => { galleryHovered = true; });
   viewport.addEventListener('mouseleave', () => { galleryHovered = false; });
   viewport.addEventListener('touchstart', () => { galleryHovered = true; }, { passive: true });
   viewport.addEventListener('touchend', () => {
-    setTimeout(() => { galleryHovered = false; }, 1200);
+    setTimeout(() => {
+      galleryScrollPos = viewport.scrollLeft;
+      galleryHovered = false;
+    }, 1000);
   }, { passive: true });
 
-  const speedPxPerSec = 32; // Gentle, calm scrolling pace
+  const speedPxPerSec = 42; // Smooth, calm continuous scrolling pace
 
   function step(timestamp) {
     if (!galleryLastTime) galleryLastTime = timestamp;
-    const dt = (timestamp - galleryLastTime) / 1000;
+    const dt = Math.min((timestamp - galleryLastTime) / 1000, 0.1);
     galleryLastTime = timestamp;
 
     if (!galleryPausedByUser && !galleryHovered) {
       const halfWidth = track.scrollWidth / 2;
-      viewport.scrollLeft += speedPxPerSec * dt;
-      if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) {
-        viewport.scrollLeft -= halfWidth;
+      if (halfWidth > 0) {
+        // Keep float accumulator in sync if user manually scrolled/clicked arrows
+        if (Math.abs(viewport.scrollLeft - Math.floor(galleryScrollPos)) > 2) {
+          galleryScrollPos = viewport.scrollLeft;
+        }
+        galleryScrollPos += speedPxPerSec * dt;
+        if (galleryScrollPos >= halfWidth) {
+          galleryScrollPos -= halfWidth;
+        }
+        viewport.scrollLeft = galleryScrollPos;
       }
+    } else {
+      galleryScrollPos = viewport.scrollLeft;
     }
     galleryRafId = requestAnimationFrame(step);
   }
