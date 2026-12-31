@@ -177,22 +177,26 @@ function setContactReason(reason) {
   openContactModal(reason);
 }
 
-// Build a pre-filled mailto fallback URL
+// Build a pre-filled mailto URL
 function buildMailtoUrl(targetEmail, subject, body) {
   return `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-// Handle Contact Form Submission via FormSubmit AJAX API
-async function handleContactSubmit(event) {
+// Escape text for safe insertion into innerHTML
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Handle Contact Form Submission via pre-filled mailto: (unlimited, no third-party limits)
+function handleContactSubmit(event) {
   event.preventDefault();
   const form = document.getElementById('contact-form');
-  const btn = document.getElementById('submit-btn');
-  const btnText = document.getElementById('submit-btn-text');
   const successBanner = document.getElementById('form-success-banner');
   const errorBanner = document.getElementById('form-error-banner');
-  const routedEmailEl = document.getElementById('contact-routed-email');
-  const fallbackMailto = document.getElementById('contact-fallback-mailto');
-  const routingHint = document.getElementById('contact-routing-hint');
 
   const honey = form.querySelector('input[name="_honey"]');
   if (honey && honey.value.trim() !== '') {
@@ -207,83 +211,35 @@ async function handleContactSubmit(event) {
 
   const targetEmail = CONTACT_ALIAS_MAP[reason] || DEFAULT_CONTACT_EMAIL;
   const subject = `[A Valor Way] ${reason} — from ${name}`;
+  const body =
+    `Name: ${name}\n` +
+    `Email: ${email}\n` +
+    `Reason: ${reason}\n` +
+    `Subscribe to future updates: ${subscribe ? 'Yes' : 'No'}\n\n` +
+    `${message}`;
+  const mailtoUrl = buildMailtoUrl(targetEmail, subject, body);
 
-  if (successBanner) successBanner.classList.add('hidden');
   if (errorBanner) errorBanner.classList.add('hidden');
-
-  btn.disabled = true;
-  btn.classList.add('opacity-75');
-  btnText.textContent = 'Sending Message...';
-
-  try {
-    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        reason,
-        subscribe_to_updates: subscribe ? 'Yes' : 'No',
-        message,
-        _subject: subject,
-        _replyto: email,
-        _template: 'table'
-      })
-    });
-
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || !(data.success === 'true' || data.success === true)) {
-      const serverMsg = typeof data.message === 'string' ? data.message : '';
-      if (/activat/i.test(serverMsg)) {
-        if (errorBanner) {
-          errorBanner.className = 'p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-start gap-2.5';
-          errorBanner.innerHTML =
-            '<div class="space-y-1">' +
-            '<p class="font-bold text-amber-950">One-Time Inbox Activation Sent</p>' +
-            `<p>FormSubmit sent an <strong>Activate Form</strong> link to <strong>${targetEmail}</strong>. Check that inbox (and Spam/Junk), click the link once, and then submit again.</p>` +
-            '</div>';
-          errorBanner.classList.remove('hidden');
-        }
-        return;
-      }
-      throw new Error(serverMsg || 'Form submission failed');
-    }
-
-    if (routedEmailEl) routedEmailEl.textContent = targetEmail;
-    if (successBanner) successBanner.classList.remove('hidden');
-    form.reset();
-    if (routingHint) routingHint.classList.add('hidden');
-  } catch (err) {
-    console.warn('Contact form delivery failed:', err);
-    if (fallbackMailto) {
-      const fallbackBody =
-        `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Reason: ${reason}\n` +
-        `Subscribe to updates: ${subscribe ? 'Yes' : 'No'}\n\n` +
-        `${message}`;
-      fallbackMailto.href = buildMailtoUrl(targetEmail, subject, fallbackBody);
-      fallbackMailto.textContent = targetEmail;
-    }
-    if (errorBanner) errorBanner.classList.remove('hidden');
-  } finally {
-    btn.disabled = false;
-    btn.classList.remove('opacity-75');
-    btnText.textContent = 'Send Message';
+  if (successBanner) {
+    successBanner.innerHTML =
+      '<div class="space-y-1.5">' +
+      '<p class="font-bold text-emerald-950">Opening Your Email App</p>' +
+      `<p>Your message is ready and addressed to <strong>${escapeHtml(targetEmail)}</strong> — just review and click <strong>Send</strong> in your email app.</p>` +
+      `<p class="pt-0.5">Didn't open automatically? <a href="${escapeHtml(mailtoUrl)}" class="font-semibold underline text-emerald-900">Click here to open your draft</a> or email <a href="mailto:${escapeHtml(targetEmail)}" class="font-semibold underline text-emerald-900">${escapeHtml(targetEmail)}</a> directly.</p>` +
+      '</div>';
+    successBanner.classList.remove('hidden');
   }
+
+  // Trigger the visitor's default email client with the pre-filled message
+  window.location.href = mailtoUrl;
 }
 
-// Handle Modal Subscribe Form via FormSubmit AJAX API
-async function handleModalSubscribe(event) {
+// Handle Modal Subscribe Form via pre-filled mailto: (unlimited, no third-party limits)
+function handleModalSubscribe(event) {
   event.preventDefault();
   const form = document.getElementById('updates-modal-form');
-  const btn = document.getElementById('modal-submit-btn');
   const successBanner = document.getElementById('modal-success-banner');
   const errorBanner = document.getElementById('modal-error-banner');
-  const fallbackMailto = document.getElementById('modal-fallback-mailto');
   const modalTitle = document.getElementById('modal-title');
 
   const honey = form.querySelector('input[name="_honey"]');
@@ -295,64 +251,21 @@ async function handleModalSubscribe(event) {
   const email = document.getElementById('modal-email').value.trim();
   const source = modalTitle ? modalTitle.textContent.trim() : 'Sign Up for Project Updates';
   const subject = `[A Valor Way] Project Updates Signup — ${name}`;
+  const body =
+    `Please add me to the A Valor Way project updates list.\n\n` +
+    `Name: ${name}\n` +
+    `Email: ${email}\n` +
+    `Source: ${source}`;
+  const mailtoUrl = buildMailtoUrl(UPDATES_EMAIL, subject, body);
 
-  if (successBanner) successBanner.classList.add('hidden');
   if (errorBanner) errorBanner.classList.add('hidden');
-
-  btn.disabled = true;
-  btn.classList.add('opacity-75');
-  btn.textContent = 'Subscribing...';
-
-  try {
-    const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(UPDATES_EMAIL)}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        source,
-        _subject: subject,
-        _replyto: email,
-        _template: 'table'
-      })
-    });
-
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || !(data.success === 'true' || data.success === true)) {
-      const serverMsg = typeof data.message === 'string' ? data.message : '';
-      if (/activat/i.test(serverMsg)) {
-        if (errorBanner) {
-          errorBanner.className = 'p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs';
-          errorBanner.innerHTML =
-            `<strong>One-Time Activation Sent:</strong> Please check <strong>${UPDATES_EMAIL}</strong> (and Spam/Junk) and click <strong>Activate Form</strong>, then try again.`;
-          errorBanner.classList.remove('hidden');
-        }
-        return;
-      }
-      throw new Error(serverMsg || 'Subscription failed');
-    }
-
-    if (successBanner) successBanner.classList.remove('hidden');
-    form.reset();
-
-    setTimeout(() => {
-      closeUpdatesModal();
-      if (successBanner) successBanner.classList.add('hidden');
-    }, 2200);
-  } catch (err) {
-    console.warn('Updates signup delivery failed:', err);
-    if (fallbackMailto) {
-      const fallbackBody = `Please add me to the A Valor Way project updates list.\n\nName: ${name}\nEmail: ${email}\nSource: ${source}`;
-      fallbackMailto.href = buildMailtoUrl(UPDATES_EMAIL, subject, fallbackBody);
-      fallbackMailto.textContent = UPDATES_EMAIL;
-    }
-    if (errorBanner) errorBanner.classList.remove('hidden');
-  } finally {
-    btn.disabled = false;
-    btn.classList.remove('opacity-75');
-    btn.textContent = 'Confirm & Subscribe';
+  if (successBanner) {
+    successBanner.innerHTML =
+      `<strong>Opening Your Email App:</strong> Your signup draft is addressed to <strong>${escapeHtml(UPDATES_EMAIL)}</strong> — just click <strong>Send</strong>! ` +
+      `Didn't open? <a href="${escapeHtml(mailtoUrl)}" class="font-semibold underline text-emerald-900">Click here to open your draft</a>.`;
+    successBanner.classList.remove('hidden');
   }
+
+  // Trigger the visitor's default email client with the pre-filled signup email
+  window.location.href = mailtoUrl;
 }
