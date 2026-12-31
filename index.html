@@ -80,6 +80,19 @@
       background-color: #2D5A43;
       color: #FFFFFF;
     }
+    .gallery-viewport {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .gallery-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .gallery-card img {
+      transition: transform 0.6s ease;
+    }
+    .gallery-card:hover img {
+      transform: scale(1.04);
+    }
   </style>
 </head>
 <body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-pine selection:text-white flex flex-col min-h-screen">
@@ -333,6 +346,174 @@
 
         </div>
 
+      </div>
+    </section>
+
+    <!-- 2.25 ROLLING COMMUNITY VISION GALLERY -->
+    <section id="gallery" aria-label="Community vision gallery" class="py-16 bg-brand-cream border-b border-brand-sand/60 overflow-hidden scroll-mt-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+              Envisioning Home
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy">
+              Warm, Welcoming Spaces Built for Stability
+            </h2>
+          </div>
+
+          <!-- Accessible Gallery Controls -->
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button type="button" onclick="scrollGallery(-1)" aria-label="Previous gallery photos" class="w-10 h-10 rounded-full bg-white border border-brand-sand text-brand-navy hover:bg-brand-pine hover:text-white hover:border-brand-pine transition-colors flex items-center justify-center shadow-sm">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button type="button" id="gallery-toggle-btn" onclick="toggleGalleryPlayback()" aria-label="Pause gallery scrolling" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 h-10 rounded-full bg-white border border-brand-sand text-brand-navy hover:bg-brand-cream-dark transition-colors text-xs font-semibold shadow-sm">
+              <i data-lucide="pause" id="gallery-pause-icon" class="w-3.5 h-3.5"></i>
+              <i data-lucide="play" id="gallery-play-icon" class="w-3.5 h-3.5 hidden"></i>
+              <span id="gallery-toggle-label">Pause</span>
+            </button>
+            <button type="button" onclick="scrollGallery(1)" aria-label="Next gallery photos" class="w-10 h-10 rounded-full bg-white border border-brand-sand text-brand-navy hover:bg-brand-pine hover:text-white hover:border-brand-pine transition-colors flex items-center justify-center shadow-sm">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rolling Track -->
+      <div id="gallery-viewport" class="gallery-viewport overflow-x-auto px-4 sm:px-6 lg:px-8 cursor-grab active:cursor-grabbing">
+        <div id="gallery-track" class="flex gap-6 w-max pb-2">
+
+          <!-- Primary Slide Set -->
+          <figure class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-porch.jpg" alt="Smiling diverse family standing together on a sunlit wooden front porch" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">A Place to Belong</h3>
+              <p class="text-xs text-brand-slate">Safe, welcoming homes where individuals and families can thrive.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-living-room.jpg" alt="Sunlit, welcoming living room with warm neutral sofa and green accents" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Warm, Sunlit Living Spaces</h3>
+              <p class="text-xs text-brand-slate">Thoughtfully restored interiors designed for comfort and dignity.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-neighbors.jpg" alt="Diverse neighbors smiling and talking over coffee at a bright wooden community table" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Community Connection</h3>
+              <p class="text-xs text-brand-slate">Encouraging neighborly support and optional community resources.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-kitchen.jpg" alt="Clean, newly renovated kitchen with warm oak cabinetry and morning light" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Quality Rehabilitated Homes</h3>
+              <p class="text-xs text-brand-slate">Bright, well-maintained kitchens built for everyday life.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-neighborhood.jpg" alt="Tree-lined residential neighborhood street with small brick multifamily homes in golden light" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Rooted in Ramsey County</h3>
+              <p class="text-xs text-brand-slate">Investing in peaceful, well-cared-for neighborhoods across our community.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-fresh-start.jpg" alt="Smiling new resident holding house keys in a bright sunlit apartment entryway" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">A Fresh Start</h3>
+              <p class="text-xs text-brand-slate">Opening doors to stability, independence, and a brighter future.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Duplicate Set for Seamless Continuous Scroll -->
+          <figure aria-hidden="true" class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-porch.jpg" alt="" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">A Place to Belong</h3>
+              <p class="text-xs text-brand-slate">Safe, welcoming homes where individuals and families can thrive.</p>
+            </figcaption>
+          </figure>
+
+          <figure aria-hidden="true" class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-living-room.jpg" alt="" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Warm, Sunlit Living Spaces</h3>
+              <p class="text-xs text-brand-slate">Thoughtfully restored interiors designed for comfort and dignity.</p>
+            </figcaption>
+          </figure>
+
+          <figure aria-hidden="true" class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-neighbors.jpg" alt="" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Community Connection</h3>
+              <p class="text-xs text-brand-slate">Encouraging neighborly support and optional community resources.</p>
+            </figcaption>
+          </figure>
+
+          <figure aria-hidden="true" class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-kitchen.jpg" alt="" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Quality Rehabilitated Homes</h3>
+              <p class="text-xs text-brand-slate">Bright, well-maintained kitchens built for everyday life.</p>
+            </figcaption>
+          </figure>
+
+          <figure aria-hidden="true" class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-neighborhood.jpg" alt="" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">Rooted in Ramsey County</h3>
+              <p class="text-xs text-brand-slate">Investing in peaceful, well-cared-for neighborhoods across our community.</p>
+            </figcaption>
+          </figure>
+
+          <figure aria-hidden="true" class="gallery-card w-[300px] sm:w-[360px] flex-shrink-0 bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm">
+            <div class="aspect-[3/2] overflow-hidden bg-brand-cream-dark">
+              <img src="assets/gallery-fresh-start.jpg" alt="" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="p-4 space-y-1">
+              <h3 class="font-serif text-base font-bold text-brand-navy">A Fresh Start</h3>
+              <p class="text-xs text-brand-slate">Opening doors to stability, independence, and a brighter future.</p>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+
+      <!-- Transparent Predevelopment Caption -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 flex items-center justify-center">
+        <p class="inline-flex items-center gap-2 text-xs text-brand-slate bg-white/80 px-4 py-1.5 rounded-full border border-brand-sand/80">
+          <i data-lucide="info" class="w-3.5 h-3.5 text-brand-pine flex-shrink-0"></i>
+          <span>Illustrative imagery &mdash; photographs of the actual property will be shared once a location is confirmed.</span>
+        </p>
       </div>
     </section>
 
@@ -637,6 +818,65 @@
             </div>
           </div>
 
+        </div>
+
+        <!-- Founder in the Community Photo Accent Strip -->
+        <div class="mt-14 pt-12 border-t border-brand-sand/70 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="space-y-1.5">
+              <span class="inline-block text-xs font-bold tracking-[0.18em] uppercase text-brand-pine bg-brand-pine/10 px-3 py-1 rounded-full">
+                In the Community
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-navy">
+                Showing Up for Ramsey County
+              </h3>
+              <p class="text-sm text-brand-slate max-w-2xl">
+                Real moments of connection between founder Imani Dyrdahl and the veterans, families, partners, and neighbors she serves.
+              </p>
+            </div>
+            <span class="text-xs font-medium text-brand-slate inline-flex items-center gap-1.5 flex-shrink-0">
+              <i data-lucide="camera" class="w-3.5 h-3.5 text-brand-pine"></i>
+              Community photography
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <figure class="bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm hover:shadow-md transition-shadow">
+              <div class="aspect-[4/3] overflow-hidden bg-brand-cream-dark">
+                <img src="assets/community-breakfast.jpg" alt="Imani Dyrdahl smiling with veterans, a child, and community members in front of the A Valor Way Recovery Homes and Ramsey County Public Health Veteran Recovery Breakfast banner" loading="lazy" class="w-full h-full object-cover object-top">
+              </div>
+              <figcaption class="p-4 space-y-1">
+                <h4 class="font-serif text-base font-bold text-brand-navy">Veteran Recovery Breakfast</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Gathering with veterans, families, and Saint Paul &ndash; Ramsey County Public Health partners.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm hover:shadow-md transition-shadow">
+              <div class="aspect-[4/3] overflow-hidden bg-brand-cream-dark">
+                <img src="assets/community-2.jpg" alt="Imani Dyrdahl smiling outdoors alongside Ramsey County community partners in front of a colorful 3000 Feet mural" loading="lazy" class="w-full h-full object-cover object-top">
+              </div>
+              <figcaption class="p-4 space-y-1">
+                <h4 class="font-serif text-base font-bold text-brand-navy">Ramsey County Partners</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Collaborating with local leaders and community advocates across Ramsey County.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="bg-white rounded-2xl overflow-hidden border border-brand-sand shadow-sm hover:shadow-md transition-shadow">
+              <div class="aspect-[4/3] overflow-hidden bg-brand-cream-dark">
+                <img src="assets/community-3.jpg" alt="Imani Dyrdahl smiling warmly with a community member at a bustling local neighborhood gathering" loading="lazy" class="w-full h-full object-cover object-top">
+              </div>
+              <figcaption class="p-4 space-y-1">
+                <h4 class="font-serif text-base font-bold text-brand-navy">Neighborhood Gatherings</h4>
+                <p class="text-xs text-brand-slate leading-relaxed">
+                  Building lasting relationships and listening to community voices at local events.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
       </div>

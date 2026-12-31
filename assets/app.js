@@ -61,7 +61,88 @@ document.addEventListener('DOMContentLoaded', () => {
       closeContactModal();
     }
   });
+
+  // Initialize rolling community gallery
+  initRollingGallery();
 });
+
+// Rolling Gallery State & Controls
+let galleryPausedByUser = false;
+let galleryHovered = false;
+let galleryRafId = null;
+let galleryLastTime = 0;
+
+function initRollingGallery() {
+  const viewport = document.getElementById('gallery-viewport');
+  const track = document.getElementById('gallery-track');
+  if (!viewport || !track) return;
+
+  // Respect reduced motion preferences
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    galleryPausedByUser = true;
+    syncGalleryToggleUi();
+  }
+
+  viewport.addEventListener('mouseenter', () => { galleryHovered = true; });
+  viewport.addEventListener('mouseleave', () => { galleryHovered = false; });
+  viewport.addEventListener('touchstart', () => { galleryHovered = true; }, { passive: true });
+  viewport.addEventListener('touchend', () => {
+    setTimeout(() => { galleryHovered = false; }, 1200);
+  }, { passive: true });
+
+  const speedPxPerSec = 32; // Gentle, calm scrolling pace
+
+  function step(timestamp) {
+    if (!galleryLastTime) galleryLastTime = timestamp;
+    const dt = (timestamp - galleryLastTime) / 1000;
+    galleryLastTime = timestamp;
+
+    if (!galleryPausedByUser && !galleryHovered) {
+      const halfWidth = track.scrollWidth / 2;
+      viewport.scrollLeft += speedPxPerSec * dt;
+      if (halfWidth > 0 && viewport.scrollLeft >= halfWidth) {
+        viewport.scrollLeft -= halfWidth;
+      }
+    }
+    galleryRafId = requestAnimationFrame(step);
+  }
+
+  galleryRafId = requestAnimationFrame(step);
+}
+
+function syncGalleryToggleUi() {
+  const btn = document.getElementById('gallery-toggle-btn');
+  const pauseIcon = document.getElementById('gallery-pause-icon');
+  const playIcon = document.getElementById('gallery-play-icon');
+  const label = document.getElementById('gallery-toggle-label');
+  if (!btn) return;
+
+  btn.setAttribute('aria-pressed', String(galleryPausedByUser));
+  btn.setAttribute('aria-label', galleryPausedByUser ? 'Resume gallery scrolling' : 'Pause gallery scrolling');
+  if (pauseIcon) pauseIcon.classList.toggle('hidden', galleryPausedByUser);
+  if (playIcon) playIcon.classList.toggle('hidden', !galleryPausedByUser);
+  if (label) label.textContent = galleryPausedByUser ? 'Play' : 'Pause';
+}
+
+function toggleGalleryPlayback() {
+  galleryPausedByUser = !galleryPausedByUser;
+  syncGalleryToggleUi();
+}
+
+function scrollGallery(direction) {
+  const viewport = document.getElementById('gallery-viewport');
+  const track = document.getElementById('gallery-track');
+  if (!viewport || !track) return;
+
+  const stepSize = Math.min(384, viewport.clientWidth * 0.85);
+  const halfWidth = track.scrollWidth / 2;
+
+  if (direction < 0 && viewport.scrollLeft <= 10 && halfWidth > 0) {
+    viewport.scrollLeft += halfWidth;
+  }
+  viewport.scrollBy({ left: direction * stepSize, behavior: 'smooth' });
+}
 
 // Close mobile navigation drawer helper
 function closeMobileMenu() {
